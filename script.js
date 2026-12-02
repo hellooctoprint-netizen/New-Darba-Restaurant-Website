@@ -39,6 +39,14 @@
   };
   window.closePhoto = function () { show('photoOpen', false); };
 
+  window.sendReservation = function (e) {
+    if (e) e.preventDefault();
+    function v(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+    if (!v('n') || (!v('e') && !v('p'))) { alert('Please add your name and an email or phone number so we can confirm your table.'); return; }
+    var body = 'Reservation request\n\nName: ' + v('n') + '\nEmail: ' + v('e') + '\nPhone: ' + v('p') + '\nDate: ' + v('d') + '\nTime: ' + v('t') + '\nGuests: ' + v('g') + '\nNotes: ' + v('m');
+    window.location.href = 'mailto:info@darbarestaurant.com?subject=' + encodeURIComponent('Table reservation request') + '&body=' + encodeURIComponent(body);
+  };
+
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { window.closePhoto(); window.closeVip(); }
   });

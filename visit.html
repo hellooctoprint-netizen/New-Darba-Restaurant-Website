@@ -66,7 +66,7 @@ input,select,textarea{font-family:inherit;font-size:16px;color:#303030;backgroun
 label{font-size:14px;letter-spacing:.06em;color:#303030}
 </style>
 
-<style>[hidden]{display:none!important}.hl,h1,h2,h3{overflow-wrap:anywhere}@media(max-width:600px){h1[style*="font-size:88px"]{font-size:clamp(46px,15vw,88px)!important}}</style>
+<style>html{scroll-behavior:smooth}#reserve{scroll-margin-top:24px}[hidden]{display:none!important}.hl,h1,h2,h3{overflow-wrap:anywhere}@media(max-width:600px){h1[style*="font-size:88px"]{font-size:clamp(46px,15vw,88px)!important}}</style>
 
 </head>
 <body>
@@ -88,7 +88,7 @@ label{font-size:14px;letter-spacing:.06em;color:#303030}
       <a href="visit.html" style="padding:10px 0;color:#6B1020">Visit &amp; Contact</a>
       <button type="button" onclick="openVip(event)" style="background:none;border:0;padding:10px 0;font:inherit;font-size:clamp(11px,1.1vw,14px);letter-spacing:.08em;text-transform:uppercase;color:inherit;cursor:pointer">Become a VIP</button>
       <a href="https://search.google.com/local/writereview?placeid=ChIJR51xXIGz2IcRRufJ8iJ56To" target="_blank" rel="noopener" style="padding:10px 0">Leave a Review</a>
-      <a href="visit.html" style="padding:10px 0">Reservations</a>
+      <a href="visit.html#reserve" style="padding:10px 0">Reservations</a>
     </div>
   </div>
 
@@ -131,9 +131,9 @@ label{font-size:14px;letter-spacing:.06em;color:#303030}
       <div class="zoom" onclick="openPhoto(event,this)" style="height:260px;overflow:hidden"><img src="47166ca71153823e3a056382a41e73f3.jpg" alt="Inside Darba Restaurant" style="width:100%;height:260px;object-fit:cover;object-position:center;display:block"></div>
     </div>
 
-    <div style="flex:1 1 420px;min-width:0;background:#fff8f2;border:1px solid #e8cdb8;padding:40px;box-sizing:border-box">
+    <div id="reserve" style="flex:1 1 420px;min-width:0;background:#fff8f2;border:1px solid #e8cdb8;padding:40px;box-sizing:border-box">
       <h2 style="margin:0 0 4px;font-family:'Cormorant Garamond',Georgia,serif;font-size:40px;color:#2B0000">Reserve a table</h2>
-      <p style="margin:0 0 24px;font-size:15px">[CONNECT THIS FORM TO YOUR BOOKING TOOL, e.g. a GoHighLevel form or calendar.]</p>
+      <p style="margin:0 0 24px;font-size:15px">Tell us when you would like to dine. Your email app will open with your details, and we will confirm your table by phone or email.</p>
       <div style="display:flex;flex-direction:column;gap:18px">
         <div style="display:flex;flex-direction:column;gap:6px"><label for="n">Full name</label><input id="n" type="text" placeholder="Your name"></div>
         <div style="display:flex;flex-wrap:wrap;gap:18px">
@@ -146,7 +146,7 @@ label{font-size:14px;letter-spacing:.06em;color:#303030}
           <div style="flex:1 1 140px;min-width:0;display:flex;flex-direction:column;gap:6px"><label for="g">Guests</label><input id="g" type="number" min="1" placeholder="2"></div>
         </div>
         <div style="display:flex;flex-direction:column;gap:6px"><label for="m">Anything we should know?</label><textarea id="m" rows="3" placeholder="Celebrations, dietary needs, seating"></textarea></div>
-        <a class="btn hm" href="visit.html" style="background:#6B1020;color:#ffede1;padding:16px 34px;font-weight:400;letter-spacing:.06em;border-radius:2px;text-align:center">Request reservation</a>
+        <a class="btn hm" href="#reserve" onclick="sendReservation(event)" style="background:#6B1020;color:#ffede1;padding:16px 34px;font-weight:400;letter-spacing:.06em;border-radius:2px;text-align:center">Request reservation</a>
       </div>
     </div>
   </div>
@@ -176,7 +176,7 @@ label{font-size:14px;letter-spacing:.06em;color:#303030}
     <span class="sl"><a href="https://www.instagram.com/darba_restaurant/" target="_blank" rel="noopener" style="border-bottom:1px solid #c29759">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=61578413068119" target="_blank" rel="noopener" style="border-bottom:1px solid #c29759">Facebook</a></span>
   </div>
 </div>
-<a class="btn fabres" href="visit.html" style="position:fixed;right:24px;bottom:24px;z-index:50;background:#6B1020;color:#ffede1;padding:14px 26px;border-radius:999px;letter-spacing:.1em;text-transform:uppercase;font-size:13px;font-weight:400;box-shadow:0 6px 18px rgba(0,0,0,.3);display:flex;align-items:center;gap:10px;font-family:'Century Gothic','Questrial',Arial,sans-serif"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Reserve a table</a>
+<a class="btn fabres" href="visit.html#reserve" style="position:fixed;right:24px;bottom:24px;z-index:50;background:#6B1020;color:#ffede1;padding:14px 26px;border-radius:999px;letter-spacing:.1em;text-transform:uppercase;font-size:13px;font-weight:400;box-shadow:0 6px 18px rgba(0,0,0,.3);display:flex;align-items:center;gap:10px;font-family:'Century Gothic','Questrial',Arial,sans-serif"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Reserve a table</a>
 <button type="button" class="fabvip" onclick="openVip(event)" style="position:fixed;right:24px;bottom:84px;z-index:50;background:#ffffff;color:#6B1020;border:0;padding:0 22px;min-height:44px;border-radius:999px;font-family:'Century Gothic','Questrial',Arial,sans-serif;font-size:12px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)">Become a VIP</button>
 <div data-if="vipOpen" style="display:contents" hidden>
 <div style="position:fixed;top:0;right:0;bottom:0;left:0;z-index:100;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;overflow:auto">
@@ -193,7 +193,7 @@ label{font-size:14px;letter-spacing:.06em;color:#303030}
     <div data-if="hasValue" style="display:contents" hidden><button type="button" class="vc" onclick="onVipContinue(event)" style="background:#6B1020;color:#ffede1;border:0;border-radius:999px;min-height:48px;font-family:'Questrial',sans-serif;font-size:16px;letter-spacing:.04em;cursor:pointer">Continue</button></div>
     <div data-if="vipNote" style="display:contents" hidden><p style="margin:0;font-size:13px;color:#6B1020">Thank you! Your email app should open so you can send us your details. If it does not, email info@darbarestaurant.com.</p></div>
     <div style="display:flex;align-items:center;gap:14px;color:#555"><span style="flex:1;height:1px;background:#303030"></span><span>OR</span><span style="flex:1;height:1px;background:#303030"></span></div>
-    <a class="vo" href="visit.html" style="display:block;text-align:center;border:1px solid #303030;border-radius:999px;padding:12px 20px;min-height:24px">Reserve a table instead</a>
+    <a class="vo" href="visit.html#reserve" style="display:block;text-align:center;border:1px solid #303030;border-radius:999px;padding:12px 20px;min-height:24px">Reserve a table instead</a>
   </div>
 </div>
 </div>
