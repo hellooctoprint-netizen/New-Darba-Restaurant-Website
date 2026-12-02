@@ -100,12 +100,18 @@ label{font-size:14px;letter-spacing:.06em;color:#303030}
   </div>
 
   <div role="presentation" style="height:40px;background:#2B0000 url(fd56dcd8fea102270f103671113be67c.png) repeat-x center/auto 40px"></div>
-  <div style="background:#fdfcf8;padding:72px 64px 64px">
-    <div style="max-width:860px;margin:0 auto">
-      <div style="position:relative;height:clamp(260px,40vw,400px);overflow:hidden;background:#e8e6e1">
-        <img src="2944b65bf6b66cf0e33953017df8af64.png" alt="Map showing Darba Restaurant at 2219 Gravois Ave, St. Louis" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block">
-        <iframe title="Map of Darba Restaurant, 2219 Gravois Ave, St. Louis" src="https://www.google.com/maps?q=2219+Gravois+Ave,+St.+Louis,+MO+63104&amp;z=16&amp;output=embed" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+  <div style="background:#fdfcf8;padding:72px 0 64px">
+    <div style="padding:0 clamp(12px,3vw,40px)">
+      <div style="position:relative;height:clamp(380px,56vw,640px);overflow:hidden;background:#e8e6e1;border:1px solid #c29759">
+        <iframe id="darba-map" title="Map of Darba Restaurant, 2219 Gravois Ave, St. Louis" src="https://www.google.com/maps?q=2219+Gravois+Ave,+St.+Louis,+MO+63104&amp;z=16&amp;output=embed" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+        <form onsubmit="return darbaDirections(event)" role="search" aria-label="Get directions to Darba" style="position:absolute;top:14px;right:14px;width:min(380px,calc(100% - 28px));display:flex;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.28);border-radius:4px;overflow:hidden">
+          <label for="map-from" style="position:absolute;left:-9999px">Your address</label>
+          <input id="map-from" type="text" placeholder="Enter your address for directions" autocomplete="street-address" style="flex:1;min-width:0;border:0;outline:0;padding:15px 16px;font:inherit;font-size:16px;color:#2B0000">
+          <button type="submit" style="border:0;background:#6B1020;color:#ffede1;padding:0 18px;font:inherit;font-size:14px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer">Go</button>
+        </form>
       </div>
+    </div>
+    <div style="max-width:860px;margin:0 auto;padding:0 64px">
       <div style="padding-top:36px">
         <h2 style="margin:0 0 14px;font-family:'Cormorant Garamond',Georgia,serif;font-size:44px;line-height:1.1;color:#2B0000;letter-spacing:.06em">DARBA – GRAVOIS AVE</h2>
         <p style="margin:0 0 24px">2219 Gravois Ave<br>St. Louis, MO 63104</p>

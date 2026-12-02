@@ -69,3 +69,14 @@
   function init() { render(); openLine(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+function darbaDirections(e){
+  e.preventDefault();
+  var q=document.getElementById('map-from').value.trim();
+  var dest='2219 Gravois Ave, St. Louis, MO 63104';
+  var f=document.getElementById('darba-map');
+  if(!f)return false;
+  f.src=q?'https://www.google.com/maps?saddr='+encodeURIComponent(q)+'&daddr='+encodeURIComponent(dest)+'&output=embed'
+         :'https://www.google.com/maps?q='+encodeURIComponent(dest)+'&z=16&output=embed';
+  return false;
+}
