@@ -80,3 +80,14 @@ function darbaDirections(e){
          :'https://www.google.com/maps?q='+encodeURIComponent(dest)+'&z=16&output=embed';
   return false;
 }
+
+window.toggleNav=function(b){
+  var n=document.getElementById('site-nav');if(!n)return;
+  var o=n.classList.toggle('open');
+  b.setAttribute('aria-expanded',o?'true':'false');
+  b.setAttribute('aria-label',o?'Close menu':'Open menu');
+};
+document.addEventListener('click',function(e){
+  var n=document.getElementById('site-nav');
+  if(n&&n.classList.contains('open')&&e.target.closest&&e.target.closest('#site-nav a')){n.classList.remove('open')}
+});
